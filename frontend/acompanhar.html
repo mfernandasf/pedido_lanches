@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acompanhar pedido — Cantina Recreio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="cabecalho-site">
+    <div class="conteiner cabecalho-interno">
+      <a class="marca" href="index.html">
+        <div class="marca-icone">R</div>
+        <div>
+          <strong>PedeFácil</strong>
+          <span>Acompanhar pedido</span>
+        </div>
+      </a>
+      <a class="botao botao-primario" href="pedir.html">Novo pedido</a>
+    </div>
+  </header>
+  <main class="conteiner" style="padding:40px 0 80px; max-width:640px">
+    <p class="sobretitulo">Status</p>
+    <h1 style="font-family:var(--display)">Onde está o lanche?</h1>
+    <form class="painel" id="track-form" style="margin-top:16px">
+      <label>Código do pedido
+        <input name="code" required placeholder="Ex.: RC-1842" />
+      </label>
+      <button class="botao botao-primario" type="submit" style="margin-top:12px">Buscar</button>
+    </form>
+    <article class="comprovante oculto" id="result" style="margin-top:16px"></article>
+  </main>
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/mock.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/acompanhar.js"></script>
+</body>
+</html>

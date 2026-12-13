@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cantina — Administração</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="login-screen" class="area-login">
+    <form class="painel cartao-login" id="login-form">
+      <a class="marca" href="index.html" style="margin-bottom:16px">
+        <div class="marca-icone">R</div>
+        <div>
+          <strong>PedeFácil</strong>
+          <span>Acesso da equipe</span>
+        </div>
+      </a>
+      <h1 style="font-family:var(--display); margin-top:0">Entrar</h1>
+      <label>E-mail
+        <input type="email" name="email" required />
+      </label>
+      <label style="margin-top:10px">Senha
+        <input type="password" name="password" required />
+      </label>
+      <button class="botao botao-verde" type="submit" style="width:100%; margin-top:16px">Acessar painel</button>
+    </form>
+  </div>
+
+  <div id="admin-app" class="estrutura-admin oculto">
+    <aside class="menu-lateral">
+      <a class="marca" href="index.html" style="margin-bottom:22px">
+        <div class="marca-icone" style="background:#f4ece0;color:#214c3b">R</div>
+        <div>
+          <strong>Cantina</strong>
+          <span style="opacity:.8">Painel</span>
+        </div>
+      </a>
+      <button class="item-menu ativo" data-view="dashboard" type="button">Dashboard</button>
+      <button class="item-menu" data-view="orders" type="button">Pedidos</button>
+      <button class="item-menu" data-view="products" type="button">Lanches</button>
+      <button class="item-menu" data-view="settings" type="button">Configurações</button>
+      <button class="item-menu" id="logout" type="button" style="margin-top:auto">Sair</button>
+    </aside>
+    <main class="principal-admin">
+      <section id="view-dashboard"></section>
+      <section id="view-orders" class="oculto"></section>
+      <section id="view-products" class="oculto"></section>
+      <section id="view-settings" class="oculto"></section>
+    </main>
+  </div>
+
+  <div class="janela-modal" id="product-modal">
+    <div class="fundo-modal aberto" data-close-modal></div>
+    <form class="painel" id="product-form">
+      <h2 id="product-form-title">Novo lanche</h2>
+      <input type="hidden" name="id" />
+      <div class="grade-formulario">
+        <label class="largura-total">Nome
+          <input name="name" required />
+        </label>
+        <label class="largura-total">Descrição
+          <textarea name="description" rows="2"></textarea>
+        </label>
+        <label>Emoji
+          <input name="emoji" maxlength="8" />
+        </label>
+        <label>Categoria
+          <select name="category" id="product-category"></select>
+        </label>
+        <label>Preço (R$)
+          <input name="price" type="number" min="0" step="0.01" required />
+        </label>
+        <label>Estoque
+          <input name="stock" type="number" min="0" step="1" required />
+        </label>
+        <label>Máx. por pedido
+          <input name="maxPerOrder" type="number" min="1" step="1" required />
+        </label>
+        <label>Ativo
+          <select name="active">
+            <option value="true">Sim</option>
+            <option value="false">Não</option>
+          </select>
+        </label>
+      </div>
+      <div style="display:flex; gap:8px; margin-top:16px">
+        <button class="botao botao-contorno" type="button" data-close-modal>Cancelar</button>
+        <button class="botao botao-verde" type="submit">Salvar</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/mock.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

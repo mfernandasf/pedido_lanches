@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedir lanche — Colégio IEST</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="cabecalho-site">
+    <div class="conteiner cabecalho-interno">
+      <a class="marca" href="index.html">
+        <div class="marca-icone">R</div>
+        <div>
+          <strong>PedeFácil</strong>
+          <span>Pedido dos pais</span>
+        </div>
+      </a>
+      <nav class="navegacao">
+        <a class="botao botao-contorno" href="acompanhar.html">Acompanhar</a>
+        <button class="botao botao-verde" id="open-cart" type="button">Sacola (<span id="cart-count">0</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteiner">
+    <div id="closed-banner" class="faixa-fechado oculto">A cantina está fechada para novos pedidos no momento.</div>
+
+    <section id="view-catalog">
+      <div class="cabecalho-pagina">
+        <div>
+          <p class="sobretitulo">Cardápio</p>
+          <h1>O que vai no intervalo?</h1>
+        </div>
+        <input class="busca" id="search" type="search" placeholder="Buscar lanche..." />
+      </div>
+      <div class="filtros" id="filters"></div>
+      <div class="grade-produtos" id="products"></div>
+    </section>
+
+    <section id="view-checkout" class="finalizacao oculto">
+      <form class="painel" id="student-form">
+        <h2>Dados do aluno</h2>
+        <div class="grade-formulario">
+          <label class="largura-total">Nome completo
+            <input name="name" required placeholder="João Pedro Silva"/>
+          </label>
+          <label>Série
+            <select name="series" id="series" required></select>
+          </label>
+          <label class="largura-total">Intervalo para retirada
+            <select name="recessSlot" id="recess-slot" required></select>
+          </label>
+          <label class="largura-total">Observações (alergias, preferências)
+            <textarea name="notes" rows="3" placeholder="Ex.: sem lactose, cortar o sanduíche..."></textarea>
+          </label>
+        </div>
+        <h2 style="margin-top:24px">Pagamento</h2>
+        <div class="opcoes-pagamento">
+          <label class="opcao-pagamento selecionado">
+            <input type="radio" name="paymentMethod" value="pix" checked />
+            <div>
+              <strong>PIX</strong>
+              <div class="nota">Gera a chave para copiar e colar. O pedido já chega pago na cantina.</div>
+            </div>
+          </label>
+          <label class="opcao-pagamento">
+            <input type="radio" name="paymentMethod" value="dinheiro" />
+            <div>
+              <strong>Dinheiro na cantina</strong>
+              <div class="nota">O pedido é enviado e o pagamento acontece na retirada.</div>
+            </div>
+          </label>
+          <label class="opcao-pagamento">
+            <input type="radio" name="paymentMethod" value="cartao" />
+            <div>
+              <strong>Cartão na cantina</strong>
+              <div class="nota">Débito ou crédito no balcão, na hora de pegar o lanche.</div>
+            </div>
+          </label>
+        </div>
+        <div id="pix-box" class="caixa-pix">
+          <p class="nota" id="pix-name">Recebedor</p>
+          <div class="chave-pix" id="pix-key">—</div>
+          <button class="botao botao-verde botao-pequeno" type="button" id="copy-pix" style="margin-top:10px">Copiar chave PIX</button>
+        </div>
+        <div style="margin-top:18px; display:flex; gap:8px; flex-wrap:wrap">
+          <button class="botao botao-contorno" type="button" id="back-catalog">Voltar ao cardápio</button>
+          <button class="botao botao-primario" type="submit">Finalizar pedido</button>
+        </div>
+      </form>
+      <aside class="painel" id="summary"></aside>
+    </section>
+
+    <section id="view-confirm" class="confirmacao oculto">
+      <p class="sobretitulo">Pedido enviado</p>
+      <h1>A cantina já recebeu.</h1>
+      <p class="introducao" style="margin:0 auto">Mostre o código na retirada ou acompanhe o status pelo número do pedido.</p>
+      <article class="comprovante" id="ticket"></article>
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap">
+        <p class="nota" id="whatsapp-aviso" style="width:100%">WhatsApp da cantina não cadastrado. Avise a cantina pessoalmente.</p>
+        <a class="botao botao-verde" id="whatsapp-link" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+        <a class="botao botao-primario" id="track-link" href="acompanhar.html">Acompanhar pedido</a>
+        <a class="botao botao-contorno" href="pedir.html">Novo pedido</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="barra-sacola" id="cart-bar">
+    <div>
+      <strong id="bar-qty">Nenhum item</strong>
+      <span class="texto-suave" id="bar-total">Adicione lanches para continuar</span>
+    </div>
+    <button class="botao botao-primario" id="go-checkout" type="button">Continuar</button>
+  </div>
+
+  <div class="fundo-gaveta" id="backdrop"></div>
+  <aside class="gaveta" id="drawer">
+    <div class="barra-ferramentas">
+      <h2 style="margin:0; font-family:var(--display)">Sacola</h2>
+      <button class="botao botao-contorno botao-pequeno" id="close-cart" type="button">Fechar</button>
+    </div>
+    <div id="drawer-items"></div>
+    <p id="drawer-empty" class="nota">Sua sacola está vazia.</p>
+    <button class="botao botao-primario" id="drawer-checkout" type="button" style="width:100%; margin-top:16px">Ir para finalização</button>
+  </aside>
+
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/mock.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/pedir.js"></script>
+</body>
+</html>
