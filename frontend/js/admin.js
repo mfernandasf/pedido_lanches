@@ -222,7 +222,6 @@
     form.name.value = product?.name || "";
     form.description.value = product?.description || "";
     form.category.value = product?.category || "salgados";
-    form.emoji.value = product?.emoji || "🍱";
     form.price.value = product?.price ?? "";
     form.stock.value = product?.stock ?? 0;
     form.maxPerOrder.value = product?.maxPerOrder ?? 5;
@@ -318,7 +317,6 @@
       name: form.get("name"),
       description: form.get("description"),
       category: form.get("category"),
-      emoji: form.get("emoji"),
       price: Number(form.get("price")),
       stock: Number(form.get("stock")),
       maxPerOrder: Number(form.get("maxPerOrder")),
